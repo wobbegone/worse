@@ -5,7 +5,7 @@ import com.mojang.brigadier.CommandDispatcher;
 import com.udu3324.poinpow.Config;
 import com.udu3324.poinpow.api.Minehut;
 import com.udu3324.poinpow.commands.Commands;
-import net.fabricmc.fabric.api.client.command.v2.ClientCommandManager;
+import net.fabricmc.fabric.api.client.command.v2.ClientCommands;
 import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.ClickEvent;
@@ -20,7 +20,7 @@ public class MuteLobbyChat {
     public static boolean canSendCheck = false;
 
     public static void registerCommand(CommandDispatcher<FabricClientCommandSource> dispatcher) {
-        dispatcher.register(ClientCommandManager.literal(name).executes(ctx -> toggle(ctx.getSource())));
+        dispatcher.register(ClientCommands.literal(name).executes(ctx -> toggle(ctx.getSource())));
     }
 
     private static int toggle(FabricClientCommandSource source) {

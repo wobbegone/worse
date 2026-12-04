@@ -55,3 +55,4 @@ show Level 'getScoreboard'
 show Hud
 show GuiMessage
 show PoseStack
+show Items 'GLASS_PANE|STAINED_GLASS'

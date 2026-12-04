@@ -9,7 +9,7 @@ import com.mojang.brigadier.arguments.StringArgumentType;
 import com.udu3324.poinpow.Poinpow;
 import com.udu3324.poinpow.api.Minehut;
 import com.udu3324.poinpow.commands.Commands;
-import net.fabricmc.fabric.api.client.command.v2.ClientCommandManager;
+import net.fabricmc.fabric.api.client.command.v2.ClientCommands;
 import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
@@ -29,8 +29,8 @@ public class ServerLookup {
     public static Boolean understoodRisks = false;
 
     public static void registerCommand(CommandDispatcher<FabricClientCommandSource> dispatcher) {
-        dispatcher.register(ClientCommandManager.literal(name).executes(context -> usage(context.getSource())).then(
-                ClientCommandManager.argument("serverName", StringArgumentType.string()).executes(ctx -> lookup(StringArgumentType.getString(ctx, "serverName")))
+        dispatcher.register(ClientCommands.literal(name).executes(context -> usage(context.getSource())).then(
+                ClientCommands.argument("serverName", StringArgumentType.string()).executes(ctx -> lookup(StringArgumentType.getString(ctx, "serverName")))
         ));
     }
 
