@@ -56,3 +56,5 @@ show Hud
 show GuiMessage
 show PoseStack
 show Items 'GLASS_PANE|STAINED_GLASS'
+show ColorCollection
+show DyeColor 'BLACK'
