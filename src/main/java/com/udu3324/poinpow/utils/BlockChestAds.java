@@ -3,7 +3,6 @@ package com.udu3324.poinpow.utils;
 import com.udu3324.poinpow.Poinpow;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.item.component.ItemLore;
-import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.inventory.Slot;
@@ -26,7 +25,7 @@ public class BlockChestAds {
         if (!Poinpow.onMinehut) return;
 
         if (slot.getItem().getHoverName().toString().contains("ᴀᴅ")) {
-            ItemStack item = Items.STAINED_GLASS_PANE.get(DyeColor.BLACK).getDefaultInstance();
+            ItemStack item = Items.STAINED_GLASS_PANE.black().getDefaultInstance();
             item.set(DataComponents.CUSTOM_NAME, Component.literal("Server Advertisement").toFlatList(Style.EMPTY.withColor(ChatFormatting.DARK_GRAY).withBold(true).withItalic(false)).getFirst());
             item.set(DataComponents.LORE, new ItemLore(Component.literal("Blocked by Poinpow").toFlatList(Style.EMPTY.withColor(ChatFormatting.DARK_GRAY).withItalic(false))));
             slot.set(item);
