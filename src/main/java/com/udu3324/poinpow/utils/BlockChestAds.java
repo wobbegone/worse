@@ -1,14 +1,14 @@
 package com.udu3324.poinpow.utils;
 
 import com.udu3324.poinpow.Poinpow;
-import net.minecraft.component.DataComponentTypes;
-import net.minecraft.component.type.LoreComponent;
-import net.minecraft.item.ItemStack;
-import net.minecraft.item.Items;
-import net.minecraft.screen.slot.Slot;
-import net.minecraft.text.Style;
-import net.minecraft.text.Text;
-import net.minecraft.util.Formatting;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.world.item.component.ItemLore;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.inventory.Slot;
+import net.minecraft.network.chat.Style;
+import net.minecraft.network.chat.Component;
+import net.minecraft.ChatFormatting;
 
 import java.util.concurrent.atomic.AtomicBoolean;
 
@@ -26,8 +26,8 @@ public class BlockChestAds {
 
         if (slot.getStack().getName().toString().contains("ᴀᴅ")) {
             ItemStack item = Items.BLACK_STAINED_GLASS_PANE.getDefaultStack();
-            item.set(DataComponentTypes.CUSTOM_NAME, Text.literal("Server Advertisement").getWithStyle(Style.EMPTY.withColor(Formatting.DARK_GRAY).withBold(true).withItalic(false)).getFirst());
-            item.set(DataComponentTypes.LORE, new LoreComponent(Text.literal("Blocked by Poinpow").getWithStyle(Style.EMPTY.withColor(Formatting.DARK_GRAY).withItalic(false))));
+            item.set(DataComponents.CUSTOM_NAME, Component.literal("Server Advertisement").getWithStyle(Style.EMPTY.withColor(ChatFormatting.DARK_GRAY).withBold(true).withItalic(false)).getFirst());
+            item.set(DataComponents.LORE, new ItemLore(Component.literal("Blocked by Poinpow").getWithStyle(Style.EMPTY.withColor(ChatFormatting.DARK_GRAY).withItalic(false))));
             slot.setStack(item);
         }
     }

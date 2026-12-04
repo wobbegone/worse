@@ -13,11 +13,24 @@ jobs:
       - name: Setup Java
         uses: actions/setup-java@v4
         with:
-          distribution: 'temurin'
-          java-version: 21
+          distribution: 'zulu'
+          java-version: 25
       - name: Make gradlew executable
         run: chmod +x ./gradlew
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
       - name: Build with Gradle
-        run: ./gradlew build
+        id: build
+        run: ./gradlew build --stacktrace
+        continue-on-error: true
+      # TEMPORARY: print real 26.x class signatures so the Yarn -> Mojang port can be checked against them.
+      - name: Dump Minecraft API
+        run: bash .github/scripts/dump-mc-api.sh
+      - name: Fail if build failed
+        if: steps.build.outcome == 'failure'
+        run: exit 1
+      - name: Upload JARs
+        uses: actions/upload-artifact@v4
+        with:
+          name: poinpow-snapshot
+          path: build/libs/

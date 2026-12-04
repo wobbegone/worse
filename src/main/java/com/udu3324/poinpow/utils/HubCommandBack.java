@@ -3,10 +3,10 @@ package com.udu3324.poinpow.utils;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.tree.CommandNode;
 import com.udu3324.poinpow.Poinpow;
-import net.minecraft.client.MinecraftClient;
-import net.minecraft.client.network.ClientCommandSource;
-import net.minecraft.client.network.ClientPlayNetworkHandler;
-import net.minecraft.client.network.ClientPlayerEntity;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.multiplayer.ClientSuggestionProvider;
+import net.minecraft.client.multiplayer.ClientPacketListener;
+import net.minecraft.client.player.LocalPlayer;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import java.util.concurrent.atomic.AtomicBoolean;
@@ -28,23 +28,23 @@ public class HubCommandBack {
         if (!msg.contains("/hub")) return;
 
         // return if the sub-server already has /hub registered as a command
-        ClientPlayNetworkHandler clientPlayNetworkHandler = MinecraftClient.getInstance().getNetworkHandler();
+        ClientPacketListener clientPlayNetworkHandler = Minecraft.getInstance().getNetworkHandler();
         if (clientPlayNetworkHandler == null) return;
 
-        CommandDispatcher<ClientCommandSource> dispatcher = clientPlayNetworkHandler.getCommandDispatcher();
+        CommandDispatcher<ClientSuggestionProvider> dispatcher = clientPlayNetworkHandler.getCommandDispatcher();
         if (isCommandRegistered(dispatcher, "hub")) return;
 
         // Prevent original message from sending
         ci.cancel();
 
-        ClientPlayerEntity player = MinecraftClient.getInstance().player;
+        LocalPlayer player = Minecraft.getInstance().player;
         if (player == null) return;
 
         player.networkHandler.sendChatCommand("mh");
     }
 
-    public static boolean isCommandRegistered(CommandDispatcher<ClientCommandSource> dispatcher, String commandName) {
-        CommandNode<ClientCommandSource> rootCommand = dispatcher.getRoot();
+    public static boolean isCommandRegistered(CommandDispatcher<ClientSuggestionProvider> dispatcher, String commandName) {
+        CommandNode<ClientSuggestionProvider> rootCommand = dispatcher.getRoot();
 
         // Check if the command is present in the command tree
         return rootCommand.getChild(commandName) != null;

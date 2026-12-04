@@ -7,12 +7,12 @@ import com.udu3324.poinpow.Config;
 import com.udu3324.poinpow.Poinpow;
 import com.udu3324.poinpow.commands.Commands;
 import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
-import net.minecraft.client.MinecraftClient;
-import net.minecraft.scoreboard.Scoreboard;
-import net.minecraft.scoreboard.ScoreboardObjective;
-import net.minecraft.text.ClickEvent;
-import net.minecraft.text.Text;
-import net.minecraft.util.Formatting;
+import net.minecraft.client.Minecraft;
+import net.minecraft.world.scores.Scoreboard;
+import net.minecraft.world.scores.Objective;
+import net.minecraft.network.chat.ClickEvent;
+import net.minecraft.network.chat.Component;
+import net.minecraft.ChatFormatting;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import java.util.ArrayList;
@@ -36,16 +36,16 @@ public class ChatPhraseFilter {
         // Return if there's nothing in the list
         if (list.isEmpty()) return;
 
-        MinecraftClient client = MinecraftClient.getInstance();
+        Minecraft client = Minecraft.getInstance();
 
         // Return if there is no world
-        if (client.world == null) return;
+        if (client.level == null) return;
 
         // Check for scoreboard
-        Scoreboard scoreboard = client.world.getScoreboard();
+        Scoreboard scoreboard = client.level.getScoreboard();
         ArrayList<String> scores = new ArrayList<>();
 
-        for (ScoreboardObjective objective : scoreboard.getObjectives()) {
+        for (Objective objective : scoreboard.getObjectives()) {
             scores.add(objective.getDisplayName().toString());
         }
 
@@ -72,8 +72,8 @@ public class ChatPhraseFilter {
         for (Pattern p : list) {
             if (p.toString().equals(input)) {
                 context.getSource().sendFeedback(
-                        Text.literal("The regex you provided is already in the filter.")
-                                .styled(style -> style.withColor(Formatting.RED))
+                        Component.literal("The regex you provided is already in the filter.")
+                                .withStyle(style -> style.withColor(ChatFormatting.RED))
                 );
 
                 Commands.running = false;
@@ -82,13 +82,13 @@ public class ChatPhraseFilter {
         }
 
         context.getSource().sendFeedback(
-                Text.literal("\nAdded the regex below to ChatPhraseFilter")
-                        .styled(style -> style.withColor(Formatting.GREEN))
+                Component.literal("\nAdded the regex below to ChatPhraseFilter")
+                        .withStyle(style -> style.withColor(ChatFormatting.GREEN))
         );
 
         context.getSource().sendFeedback(
-                Text.literal(input + "\n")
-                        .styled(style -> style.withColor(Formatting.GOLD))
+                Component.literal(input + "\n")
+                        .withStyle(style -> style.withColor(ChatFormatting.GOLD))
         );
 
         Poinpow.log.info("addRegex(): {}", input);
@@ -116,9 +116,9 @@ public class ChatPhraseFilter {
                 list.remove(p);
 
                 context.getSource().sendFeedback(
-                        Text.literal(
+                        Component.literal(
                                 "Successfully removed \"" + input + "\" from the filter."
-                        ).styled(style -> style.withColor(Formatting.GREEN))
+                        ).withStyle(style -> style.withColor(ChatFormatting.GREEN))
                 );
 
                 Commands.running = false;
@@ -127,19 +127,19 @@ public class ChatPhraseFilter {
         }
 
         context.getSource().sendFeedback(
-                Text.literal(
+                Component.literal(
                         "Couldn't find \"" + input +
                                 "\" in the list of regex! \nDo \"/poinpow " +
                                 name +
                                 " list\" to see a clickable list to remove regex."
-                ).styled(style -> style
+                ).withStyle(style -> style
                         .withClickEvent(
                                 new ClickEvent.SuggestCommand(
                                         "/poinpow " + name + " list"
                                 )
                         )
-                        .withUnderline(true)
-                        .withColor(Formatting.RED)
+                        .withUnderlined(true)
+                        .withColor(ChatFormatting.RED)
                 )
         );
 
@@ -156,8 +156,8 @@ public class ChatPhraseFilter {
         // Check if list is empty
         if (list.isEmpty()) {
             source.sendFeedback(
-                    Text.literal("\nThere is no regex in ChatPhraseFilter.")
-                            .styled(style -> style.withColor(Formatting.BLUE))
+                    Component.literal("\nThere is no regex in ChatPhraseFilter.")
+                            .withStyle(style -> style.withColor(ChatFormatting.BLUE))
             );
 
             Commands.running = false;
@@ -166,14 +166,14 @@ public class ChatPhraseFilter {
 
         // Show the list
         source.sendFeedback(
-                Text.literal("\nHere's the list of regex in ChatPhraseFilter.")
-                        .styled(style -> style.withColor(Formatting.GREEN))
+                Component.literal("\nHere's the list of regex in ChatPhraseFilter.")
+                        .withStyle(style -> style.withColor(ChatFormatting.GREEN))
         );
 
         for (Pattern p : list) {
             source.sendFeedback(
-                    Text.literal(p.toString())
-                            .styled(style -> style
+                    Component.literal(p.toString())
+                            .withStyle(style -> style
                                     .withClickEvent(
                                             new ClickEvent.SuggestCommand(
                                                     "/poinpow " +
@@ -183,15 +183,15 @@ public class ChatPhraseFilter {
                                                             "\""
                                             )
                                     )
-                                    .withColor(Formatting.GOLD)
+                                    .withColor(ChatFormatting.GOLD)
                             )
             );
         }
 
         source.sendFeedback(
-                Text.literal(
+                Component.literal(
                         "Click on the text to remove it from the filter.\n"
-                ).styled(style -> style.withColor(Formatting.RED))
+                ).withStyle(style -> style.withColor(ChatFormatting.RED))
         );
 
         Commands.running = false;

@@ -6,10 +6,10 @@ import com.mojang.brigadier.arguments.StringArgumentType;
 import com.udu3324.poinpow.Config;
 import com.udu3324.poinpow.utils.*;
 import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
-import net.minecraft.text.ClickEvent;
-import net.minecraft.text.HoverEvent;
-import net.minecraft.text.Text;
-import net.minecraft.util.Formatting;
+import net.minecraft.network.chat.ClickEvent;
+import net.minecraft.network.chat.HoverEvent;
+import net.minecraft.network.chat.Component;
+import net.minecraft.ChatFormatting;
 
 import java.net.URI;
 import java.util.concurrent.atomic.AtomicBoolean;
@@ -103,11 +103,11 @@ public class Commands {
         running = true;
         original.set(toggled);
 
-        Formatting color = Formatting.RED;
-        if (toggled) color = Formatting.GREEN;
-        Formatting finalColor = color;
+        ChatFormatting color = ChatFormatting.RED;
+        if (toggled) color = ChatFormatting.GREEN;
+        ChatFormatting finalColor = color;
 
-        source.sendFeedback(Text.literal(name + " has been set to " + toggled + ".").styled(style -> style.withColor(finalColor)));
+        source.sendFeedback(Component.literal(name + " has been set to " + toggled + ".").withStyle(style -> style.withColor(finalColor)));
         Config.setValueFromConfig(name, String.valueOf(toggled));
         running = false;
         return Command.SINGLE_SUCCESS;
@@ -118,15 +118,15 @@ public class Commands {
         running = true;
 
         //show the command
-        source.sendFeedback(Text.literal("\n/poinpow " + name + " " + toggled.get()).styled(style -> style
-                .withHoverEvent(new HoverEvent.ShowText(Text.literal("Click to Toggle!")))
+        source.sendFeedback(Component.literal("\n/poinpow " + name + " " + toggled.get()).withStyle(style -> style
+                .withHoverEvent(new HoverEvent.ShowText(Component.literal("Click to Toggle!")))
                 .withClickEvent(new ClickEvent.RunCommand("/poinpow " + name + " " + !toggled.get()))
-                .withColor(Formatting.GOLD)
-                .withUnderline(true)));
+                .withColor(ChatFormatting.GOLD)
+                .withUnderlined(true)));
 
         //show the command's description
-        source.sendFeedback(Text.literal(description).styled(style -> style
-                .withHoverEvent(new HoverEvent.ShowText(Text.literal("Click to Toggle!")))
+        source.sendFeedback(Component.literal(description).withStyle(style -> style
+                .withHoverEvent(new HoverEvent.ShowText(Component.literal("Click to Toggle!")))
                 .withClickEvent(new ClickEvent.RunCommand("/poinpow " + name + " " + !toggled.get()))));
 
         running = false;
@@ -138,108 +138,108 @@ public class Commands {
         running = true;
 
         //auto skip barrier
-        source.sendFeedback(Text.literal("[" + AutoSkipBarrier.toggled + "] " + AutoSkipBarrier.name).styled(style -> style
-                .withHoverEvent(new HoverEvent.ShowText(Text.literal(AutoSkipBarrier.description + "\n\nClick to Toggle")))
+        source.sendFeedback(Component.literal("[" + AutoSkipBarrier.toggled + "] " + AutoSkipBarrier.name).withStyle(style -> style
+                .withHoverEvent(new HoverEvent.ShowText(Component.literal(AutoSkipBarrier.description + "\n\nClick to Toggle")))
                 .withClickEvent(new ClickEvent.SuggestCommand("/poinpow " + AutoSkipBarrier.name + " " + !AutoSkipBarrier.toggled.get()))
-                .withColor(Formatting.DARK_GRAY)
+                .withColor(ChatFormatting.DARK_GRAY)
         ));
 
         //block lobby welcome
-        source.sendFeedback(Text.literal("[" + BlockLobbyWelcome.toggled + "] " + BlockLobbyWelcome.name).styled(style -> style
-                .withHoverEvent(new HoverEvent.ShowText(Text.literal(BlockLobbyWelcome.description + "\n\nClick to Toggle")))
+        source.sendFeedback(Component.literal("[" + BlockLobbyWelcome.toggled + "] " + BlockLobbyWelcome.name).withStyle(style -> style
+                .withHoverEvent(new HoverEvent.ShowText(Component.literal(BlockLobbyWelcome.description + "\n\nClick to Toggle")))
                 .withClickEvent(new ClickEvent.SuggestCommand("/poinpow " + BlockLobbyWelcome.name + " " + !BlockLobbyWelcome.toggled.get()))
-                .withColor(Formatting.DARK_GRAY)
+                .withColor(ChatFormatting.DARK_GRAY)
         ));
 
         //block lobby ads
-        source.sendFeedback(Text.literal("[" + BlockLobbyAds.toggled + "] " + BlockLobbyAds.name).styled(style -> style
-                .withHoverEvent(new HoverEvent.ShowText(Text.literal(BlockLobbyAds.description + "\n\nClick to Toggle")))
+        source.sendFeedback(Component.literal("[" + BlockLobbyAds.toggled + "] " + BlockLobbyAds.name).withStyle(style -> style
+                .withHoverEvent(new HoverEvent.ShowText(Component.literal(BlockLobbyAds.description + "\n\nClick to Toggle")))
                 .withClickEvent(new ClickEvent.SuggestCommand("/poinpow " + BlockLobbyAds.name + " " + !BlockLobbyAds.toggled.get()))
-                .withColor(Formatting.DARK_GRAY)
+                .withColor(ChatFormatting.DARK_GRAY)
         ));
 
         //block Boop Arena Anouncements
-        source.sendFeedback(Text.literal("[" + BlockBoopAnnounce.toggled + "] " + BlockBoopAnnounce.name).styled(style -> style
-                .withHoverEvent(new HoverEvent.ShowText(Text.literal(BlockBoopAnnounce.description + "\n\nClick to Toggle")))
+        source.sendFeedback(Component.literal("[" + BlockBoopAnnounce.toggled + "] " + BlockBoopAnnounce.name).withStyle(style -> style
+                .withHoverEvent(new HoverEvent.ShowText(Component.literal(BlockBoopAnnounce.description + "\n\nClick to Toggle")))
                 .withClickEvent(new ClickEvent.SuggestCommand("/poinpow " + BlockBoopAnnounce.name + " " + !BlockBoopAnnounce.toggled.get()))
-                .withColor(Formatting.DARK_GRAY)
+                .withColor(ChatFormatting.DARK_GRAY)
         ));
 
         //block minehut ads
-        source.sendFeedback(Text.literal("[" + BlockMinehutAds.toggled + "] " + BlockMinehutAds.name).styled(style -> style
-                .withHoverEvent(new HoverEvent.ShowText(Text.literal(BlockMinehutAds.description + "\n\nClick to Toggle")))
+        source.sendFeedback(Component.literal("[" + BlockMinehutAds.toggled + "] " + BlockMinehutAds.name).withStyle(style -> style
+                .withHoverEvent(new HoverEvent.ShowText(Component.literal(BlockMinehutAds.description + "\n\nClick to Toggle")))
                 .withClickEvent(new ClickEvent.SuggestCommand("/poinpow " + BlockMinehutAds.name + " " + !BlockMinehutAds.toggled.get()))
-                .withColor(Formatting.DARK_GRAY)
+                .withColor(ChatFormatting.DARK_GRAY)
         ));
 
         //block free credits
-        source.sendFeedback(Text.literal("[" + BlockFreeCredits.toggled + "] " + BlockFreeCredits.name).styled(style -> style
-                .withHoverEvent(new HoverEvent.ShowText(Text.literal(BlockFreeCredits.description + "\n\nClick to Toggle")))
+        source.sendFeedback(Component.literal("[" + BlockFreeCredits.toggled + "] " + BlockFreeCredits.name).withStyle(style -> style
+                .withHoverEvent(new HoverEvent.ShowText(Component.literal(BlockFreeCredits.description + "\n\nClick to Toggle")))
                 .withClickEvent(new ClickEvent.SuggestCommand("/poinpow " + BlockFreeCredits.name + " " + !BlockFreeCredits.toggled.get()))
-                .withColor(Formatting.DARK_GRAY)
+                .withColor(ChatFormatting.DARK_GRAY)
         ));
 
         //block lobby map ads
-        source.sendFeedback(Text.literal("[" + BlockLobbyMapAds.toggled + "] " + BlockLobbyMapAds.name).styled(style -> style
-                .withHoverEvent(new HoverEvent.ShowText(Text.literal(BlockLobbyMapAds.description + "\n\nClick to Toggle")))
+        source.sendFeedback(Component.literal("[" + BlockLobbyMapAds.toggled + "] " + BlockLobbyMapAds.name).withStyle(style -> style
+                .withHoverEvent(new HoverEvent.ShowText(Component.literal(BlockLobbyMapAds.description + "\n\nClick to Toggle")))
                 .withClickEvent(new ClickEvent.SuggestCommand("/poinpow " + BlockLobbyMapAds.name + " " + !BlockLobbyMapAds.toggled.get()))
-                .withColor(Formatting.DARK_GRAY)
+                .withColor(ChatFormatting.DARK_GRAY)
         ));
 
         //block lobby raids
-        source.sendFeedback(Text.literal("[" + BlockRaids.toggled + "] " + BlockRaids.name).styled(style -> style
-                .withHoverEvent(new HoverEvent.ShowText(Text.literal(BlockRaids.description + "\n\nClick to Toggle")))
+        source.sendFeedback(Component.literal("[" + BlockRaids.toggled + "] " + BlockRaids.name).withStyle(style -> style
+                .withHoverEvent(new HoverEvent.ShowText(Component.literal(BlockRaids.description + "\n\nClick to Toggle")))
                 .withClickEvent(new ClickEvent.SuggestCommand("/poinpow " + BlockRaids.name + " " + !BlockRaids.toggled.get()))
-                .withColor(Formatting.DARK_GRAY)
+                .withColor(ChatFormatting.DARK_GRAY)
         ));
 
         //block chest ads
-        source.sendFeedback(Text.literal("[" + BlockChestAds.toggled + "] " + BlockChestAds.name).styled(style -> style
-                .withHoverEvent(new HoverEvent.ShowText(Text.literal(BlockChestAds.description + "\n\nClick to Toggle")))
+        source.sendFeedback(Component.literal("[" + BlockChestAds.toggled + "] " + BlockChestAds.name).withStyle(style -> style
+                .withHoverEvent(new HoverEvent.ShowText(Component.literal(BlockChestAds.description + "\n\nClick to Toggle")))
                 .withClickEvent(new ClickEvent.SuggestCommand("/poinpow " + BlockChestAds.name + " " + !BlockChestAds.toggled.get()))
-                .withColor(Formatting.DARK_GRAY)
+                .withColor(ChatFormatting.DARK_GRAY)
         ));
 
         //hub command back
-        source.sendFeedback(Text.literal("[" + HubCommandBack.toggled + "] " + HubCommandBack.name).styled(style -> style
-                .withHoverEvent(new HoverEvent.ShowText(Text.literal(HubCommandBack.description + "\n\nClick to Toggle")))
+        source.sendFeedback(Component.literal("[" + HubCommandBack.toggled + "] " + HubCommandBack.name).withStyle(style -> style
+                .withHoverEvent(new HoverEvent.ShowText(Component.literal(HubCommandBack.description + "\n\nClick to Toggle")))
                 .withClickEvent(new ClickEvent.SuggestCommand("/poinpow " + HubCommandBack.name + " " + !HubCommandBack.toggled.get()))
-                .withColor(Formatting.DARK_GRAY)
+                .withColor(ChatFormatting.DARK_GRAY)
         ));
 
         //toggle lobby chat
-        source.sendFeedback(Text.literal("[" + MuteLobbyChat.toggled + "] " + MuteLobbyChat.name).styled(style -> style
-                .withHoverEvent(new HoverEvent.ShowText(Text.literal(MuteLobbyChat.description + "\n\nClick to Toggle")))
+        source.sendFeedback(Component.literal("[" + MuteLobbyChat.toggled + "] " + MuteLobbyChat.name).withStyle(style -> style
+                .withHoverEvent(new HoverEvent.ShowText(Component.literal(MuteLobbyChat.description + "\n\nClick to Toggle")))
                 .withClickEvent(new ClickEvent.SuggestCommand("/" + MuteLobbyChat.name))
-                .withColor(Formatting.DARK_GRAY)
+                .withColor(ChatFormatting.DARK_GRAY)
         ));
 
         //chat phrase filter
-        source.sendFeedback(Text.literal("/poinpow " + ChatPhraseFilter.name + " <true/false/list/add/remove>").styled(style -> style
-                .withHoverEvent(new HoverEvent.ShowText(Text.literal(ChatPhraseFilter.description + "\n\nClick to change")))
+        source.sendFeedback(Component.literal("/poinpow " + ChatPhraseFilter.name + " <true/false/list/add/remove>").withStyle(style -> style
+                .withHoverEvent(new HoverEvent.ShowText(Component.literal(ChatPhraseFilter.description + "\n\nClick to change")))
                 .withClickEvent(new ClickEvent.SuggestCommand("/poinpow " + ChatPhraseFilter.name + " "))
-                .withColor(Formatting.GRAY)
+                .withColor(ChatFormatting.GRAY)
         ));
 
         //toggle specific ads
-        source.sendFeedback(Text.literal("/poinpow " + ToggleSpecificAds.name + " <rank>").styled(style -> style
-                .withHoverEvent(new HoverEvent.ShowText(Text.literal(ToggleSpecificAds.description + "\n\nClick to Toggle")))
+        source.sendFeedback(Component.literal("/poinpow " + ToggleSpecificAds.name + " <rank>").withStyle(style -> style
+                .withHoverEvent(new HoverEvent.ShowText(Component.literal(ToggleSpecificAds.description + "\n\nClick to Toggle")))
                 .withClickEvent(new ClickEvent.SuggestCommand("/poinpow " + ToggleSpecificAds.name + " "))
-                .withColor(Formatting.GRAY)
+                .withColor(ChatFormatting.GRAY)
         ));
 
         //lookup server
-        //source.sendFeedback(Text.literal("/" + ServerLookup.name + " <serverName>").styled(style -> style
-        //        .withHoverEvent(new HoverEvent.ShowText(Text.literal(ServerLookup.description + "\n\nClick to lookup a server!")))
+        //source.sendFeedback(Component.literal("/" + ServerLookup.name + " <serverName>").withStyle(style -> style
+        //        .withHoverEvent(new HoverEvent.ShowText(Component.literal(ServerLookup.description + "\n\nClick to lookup a server!")))
         //        .withClickEvent(new ClickEvent.SuggestCommand("/" + ServerLookup.name + " "))
-        //        .withColor(Formatting.GRAY)
+        //        .withColor(ChatFormatting.GRAY)
         //));
 
         //credits <3
-        source.sendFeedback(Text.literal("[+] Poinpow v" + Config.version + " by udu3324 [+]").styled(style -> style
-                .withHoverEvent(new HoverEvent.ShowText(Text.literal("Poinpow is by udu3324. \nFeedback can be sent through the repo by clicking.")))
+        source.sendFeedback(Component.literal("[+] Poinpow v" + Config.version + " by udu3324 [+]").withStyle(style -> style
+                .withHoverEvent(new HoverEvent.ShowText(Component.literal("Poinpow is by udu3324. \nFeedback can be sent through the repo by clicking.")))
                 .withClickEvent(new ClickEvent.OpenUrl(URI.create("https://github.com/udu3324/poinpow")))
-                .withColor(Formatting.GOLD)
+                .withColor(ChatFormatting.GOLD)
                 .withBold(true)));
 
         running = false;

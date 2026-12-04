@@ -7,10 +7,10 @@ import com.udu3324.poinpow.api.Minehut;
 import com.udu3324.poinpow.commands.Commands;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandManager;
 import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
-import net.minecraft.client.MinecraftClient;
-import net.minecraft.text.ClickEvent;
-import net.minecraft.text.Text;
-import net.minecraft.util.Formatting;
+import net.minecraft.client.Minecraft;
+import net.minecraft.network.chat.ClickEvent;
+import net.minecraft.network.chat.Component;
+import net.minecraft.ChatFormatting;
 
 public class MuteLobbyChat {
     public static String name = "muteLobbyChat";
@@ -30,13 +30,13 @@ public class MuteLobbyChat {
         canSendCheck = false;
 
         if (toggled) {
-            source.sendFeedback(Text.literal("Lobby chat has been unmuted.").styled(style -> style
-                    .withColor(Formatting.RED)));
+            source.sendFeedback(Component.literal("Lobby chat has been unmuted.").withStyle(style -> style
+                    .withColor(ChatFormatting.RED)));
 
             toggled = false;
         } else {
-            source.sendFeedback(Text.literal("Lobby chat has been muted.").styled(style -> style
-                    .withColor(Formatting.GREEN)));
+            source.sendFeedback(Component.literal("Lobby chat has been muted.").withStyle(style -> style
+                    .withColor(ChatFormatting.GREEN)));
 
             toggled = true;
         }
@@ -48,7 +48,7 @@ public class MuteLobbyChat {
     }
 
     public static boolean isAllowed(String chat) {
-        if (MinecraftClient.getInstance().player == null || MinecraftClient.getInstance().player.getName().getLiteralString() == null)
+        if (Minecraft.getInstance().player == null || Minecraft.getInstance().player.getName().getLiteralString() == null)
             return false;
 
         //it is a /msg from someone
@@ -58,7 +58,7 @@ public class MuteLobbyChat {
             if (!chat.contains(":")) { //misc message should be allowed
                 return true;
             } else {
-                return chat.toLowerCase().contains(MinecraftClient.getInstance().player.getName().getLiteralString().toLowerCase());
+                return chat.toLowerCase().contains(Minecraft.getInstance().player.getName().getLiteralString().toLowerCase());
             }
         }
     }
@@ -71,9 +71,9 @@ public class MuteLobbyChat {
 
         Boolean inLobby = Minehut.inLobby();
         if (inLobby != null && inLobby) {
-            MinecraftClient.getInstance().inGameHud.getChatHud().addMessage(Text.literal("Lobby is currently muted by you. (click)").styled(style -> style
+            Minecraft.getInstance().inGameHud.getChatHud().addMessage(Component.literal("Lobby is currently muted by you. (click)").withStyle(style -> style
                     .withClickEvent(new ClickEvent.RunCommand("/" + MuteLobbyChat.name))
-                    .withColor(Formatting.DARK_GRAY)));
+                    .withColor(ChatFormatting.DARK_GRAY)));
         }
 
         canSendCheck = false;

@@ -1,8 +1,8 @@
 package com.udu3324.poinpow.utils;
 
 import com.udu3324.poinpow.Poinpow;
-import net.minecraft.client.MinecraftClient;
-import net.minecraft.item.ItemStack;
+import net.minecraft.client.Minecraft;
+import net.minecraft.world.item.ItemStack;
 
 import java.util.concurrent.atomic.AtomicBoolean;
 
@@ -28,7 +28,7 @@ public class AutoSkipBarrier {
                 while (tries <= 50) {
                     Thread.sleep(100);
 
-                    MinecraftClient client = MinecraftClient.getInstance();
+                    Minecraft client = Minecraft.getInstance();
 
                     if (client.player == null || client.interactionManager == null) {
                         Poinpow.log.info("AutoSkipBarrier: Player/client null");

@@ -2,10 +2,10 @@ package com.udu3324.poinpow.api;
 
 import com.udu3324.poinpow.Config;
 import com.udu3324.poinpow.Poinpow;
-import net.minecraft.client.MinecraftClient;
-import net.minecraft.text.ClickEvent;
-import net.minecraft.text.Text;
-import net.minecraft.util.Formatting;
+import net.minecraft.client.Minecraft;
+import net.minecraft.network.chat.ClickEvent;
+import net.minecraft.network.chat.Component;
+import net.minecraft.ChatFormatting;
 
 import java.io.BufferedReader;
 import java.io.InputStreamReader;
@@ -68,10 +68,10 @@ public class GitHubVersion {
 
         if (latest.compareTo(current) > 0 && canSend) {
             canSend = false;
-            MinecraftClient.getInstance().inGameHud.getChatHud().addMessage(Text.literal("Poinpow v" + latestVersion + " is now available. (click)").styled(style -> style
+            Minecraft.getInstance().inGameHud.getChatHud().addMessage(Component.literal("Poinpow v" + latestVersion + " is now available. (click)").withStyle(style -> style
                     .withClickEvent(new ClickEvent.OpenUrl(URI.create("https://modrinth.com/mod/poinpow/versions")))
-                    .withColor(Formatting.DARK_GRAY)
-                    .withUnderline(true)));
+                    .withColor(ChatFormatting.DARK_GRAY)
+                    .withUnderlined(true)));
         }
     }
 }

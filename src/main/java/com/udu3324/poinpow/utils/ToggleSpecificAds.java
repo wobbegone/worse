@@ -4,9 +4,9 @@ import com.mojang.brigadier.Command;
 import com.udu3324.poinpow.Config;
 import com.udu3324.poinpow.commands.Commands;
 import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
-import net.minecraft.text.ClickEvent;
-import net.minecraft.text.Text;
-import net.minecraft.util.Formatting;
+import net.minecraft.network.chat.ClickEvent;
+import net.minecraft.network.chat.Component;
+import net.minecraft.ChatFormatting;
 
 public class ToggleSpecificAds {
     public static String name = "toggle_specific_ads";
@@ -50,32 +50,32 @@ public class ToggleSpecificAds {
         switch (rank) {
             case "default":
                 defaultRank = !defaultRank;
-                source.sendFeedback(Text.literal("Default rank ads toggled: " + defaultRank));
+                source.sendFeedback(Component.literal("Default rank ads toggled: " + defaultRank));
                 Config.setValueFromConfig(name + "_default", String.valueOf(defaultRank));
                 break;
             case "vip":
                 vip = !vip;
-                source.sendFeedback(Text.literal("Vip rank ads toggled: " + vip));
+                source.sendFeedback(Component.literal("Vip rank ads toggled: " + vip));
                 Config.setValueFromConfig(name + "_vip", String.valueOf(vip));
                 break;
             case "vipPlus":
                 vipPlus = !vipPlus;
-                source.sendFeedback(Text.literal("Vip+ rank ads toggled: " + vipPlus));
+                source.sendFeedback(Component.literal("Vip+ rank ads toggled: " + vipPlus));
                 Config.setValueFromConfig(name + "_vipPlus", String.valueOf(vipPlus));
                 break;
             case "pro":
                 pro = !pro;
-                source.sendFeedback(Text.literal("Pro rank ads toggled: " + pro));
+                source.sendFeedback(Component.literal("Pro rank ads toggled: " + pro));
                 Config.setValueFromConfig(name + "_pro", String.valueOf(pro));
                 break;
             case "legend":
                 legend = !legend;
-                source.sendFeedback(Text.literal("Legend rank ads toggled: " + legend));
+                source.sendFeedback(Component.literal("Legend rank ads toggled: " + legend));
                 Config.setValueFromConfig(name + "_legend", String.valueOf(legend));
                 break;
             case "patron":
                 patron = !patron;
-                source.sendFeedback(Text.literal("Patron rank ads toggled: " + patron));
+                source.sendFeedback(Component.literal("Patron rank ads toggled: " + patron));
                 Config.setValueFromConfig(name + "_patron", String.valueOf(patron));
                 break;
         }
@@ -88,12 +88,12 @@ public class ToggleSpecificAds {
         Commands.running = true;
 
         //show the command
-        source.sendFeedback(Text.literal("\n/poinpow " + name + " (rank)").styled(style -> style.withColor(Formatting.GOLD)));
+        source.sendFeedback(Component.literal("\n/poinpow " + name + " (rank)").withStyle(style -> style.withColor(ChatFormatting.GOLD)));
 
         //show the command's description
-        source.sendFeedback(Text.literal(description));
-        source.sendFeedback(Text.literal("Default: " + defaultRank + "\nVIP: " + vip + "\nVIP+: " + vipPlus + "\nPro: " + pro + "\nLegend: " + legend + "\nPatron: " + patron).styled(style -> style
-                .withColor(Formatting.GRAY)
+        source.sendFeedback(Component.literal(description));
+        source.sendFeedback(Component.literal("Default: " + defaultRank + "\nVIP: " + vip + "\nVIP+: " + vipPlus + "\nPro: " + pro + "\nLegend: " + legend + "\nPatron: " + patron).withStyle(style -> style
+                .withColor(ChatFormatting.GRAY)
                 .withClickEvent(new ClickEvent.SuggestCommand("/poinpow " + ToggleSpecificAds.name + " "))));
 
         Commands.running = false;

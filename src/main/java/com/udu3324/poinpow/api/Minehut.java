@@ -3,12 +3,12 @@ package com.udu3324.poinpow.api;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.udu3324.poinpow.Poinpow;
-import net.minecraft.client.MinecraftClient;
-import net.minecraft.client.network.ClientPlayerEntity;
-import net.minecraft.scoreboard.Scoreboard;
-import net.minecraft.scoreboard.ScoreboardObjective;
-import net.minecraft.text.Text;
-import net.minecraft.util.Formatting;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.world.scores.Scoreboard;
+import net.minecraft.world.scores.Objective;
+import net.minecraft.network.chat.Component;
+import net.minecraft.ChatFormatting;
 
 import java.io.BufferedReader;
 import java.io.InputStreamReader;
@@ -23,16 +23,16 @@ public class Minehut {
     public static Map<String, String> playerRank = new HashMap<>();
 
     public static Boolean inLobby() {
-        MinecraftClient client = MinecraftClient.getInstance();
+        Minecraft client = Minecraft.getInstance();
 
-        if (client.world == null) {
+        if (client.level == null) {
             return null;
         }
 
-        Scoreboard scoreboard = client.world.getScoreboard();
+        Scoreboard scoreboard = client.level.getScoreboard();
         ArrayList<String> scores = new ArrayList<>();
 
-        for (ScoreboardObjective objective : scoreboard.getObjectives()) {
+        for (Objective objective : scoreboard.getObjectives()) {
             scores.add(objective.getDisplayName().toString());
         }
 
@@ -41,7 +41,7 @@ public class Minehut {
 
     //(BuggyAl) this gets information about a server in json
     @Deprecated
-    public static JsonObject getServer(ClientPlayerEntity player, String serverName) {
+    public static JsonObject getServer(LocalPlayer player, String serverName) {
         try {
             URL apiURL = new URL("https://api.minehut.com/server/" + serverName + "?byName=true");
             HttpURLConnection connection = (HttpURLConnection) apiURL.openConnection();
@@ -49,15 +49,15 @@ public class Minehut {
 
             if (connection.getResponseCode() == 500) {
                 player.sendMessage(
-                        Text.literal("Server not found! (" + connection.getResponseCode() + ")")
-                                .styled(style -> style.withColor(Formatting.RED)),
+                        Component.literal("Server not found! (" + connection.getResponseCode() + ")")
+                                .withStyle(style -> style.withColor(ChatFormatting.RED)),
                         false
                 );
                 return null;
             } else if (connection.getResponseCode() != HttpURLConnection.HTTP_OK) {
                 player.sendMessage(
-                        Text.literal("Server not found! API may be down. (" + connection.getResponseCode() + ")")
-                                .styled(style -> style.withColor(Formatting.RED)),
+                        Component.literal("Server not found! API may be down. (" + connection.getResponseCode() + ")")
+                                .withStyle(style -> style.withColor(ChatFormatting.RED)),
                         false
                 );
                 return null;
@@ -81,7 +81,7 @@ public class Minehut {
             );
 
             player.sendMessage(
-                    Text.literal(
+                    Component.literal(
                             "Response to minehut api was unsuccessful. Server name: " + serverName
                     ),
                     false

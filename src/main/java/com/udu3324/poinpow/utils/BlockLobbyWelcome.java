@@ -1,7 +1,7 @@
 package com.udu3324.poinpow.utils;
 
 import com.udu3324.poinpow.Poinpow;
-import net.minecraft.client.MinecraftClient;
+import net.minecraft.client.Minecraft;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import java.util.concurrent.atomic.AtomicBoolean;
@@ -23,14 +23,14 @@ public class BlockLobbyWelcome {
         // return if not on minehut
         if (!Poinpow.onMinehut) return false;
 
-        if (MinecraftClient.getInstance().player == null) return false;
+        if (Minecraft.getInstance().player == null) return false;
 
         // Assuming Minehut now sends welcome before scoreboard loads
         // Either that or I may be stupid... both are equally possible
 //        // check for scoreboard
-//        Scoreboard scoreboard = MinecraftClient.getInstance().player.getScoreboard();
+//        Scoreboard scoreboard = Minecraft.getInstance().player.getScoreboard();
 //        ArrayList<String> scores = new ArrayList<>();
-//        for (ScoreboardObjective objective : scoreboard.getObjectives()) {
+//        for (Objective objective : scoreboard.getObjectives()) {
 //            scores.add(objective.getDisplayName().toString());
 //        }
 //

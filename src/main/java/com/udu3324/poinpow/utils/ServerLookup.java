@@ -11,11 +11,11 @@ import com.udu3324.poinpow.api.Minehut;
 import com.udu3324.poinpow.commands.Commands;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandManager;
 import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
-import net.minecraft.client.MinecraftClient;
-import net.minecraft.client.network.ClientPlayerEntity;
-import net.minecraft.text.MutableText;
-import net.minecraft.text.Text;
-import net.minecraft.util.Formatting;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.network.chat.Component;
+import net.minecraft.ChatFormatting;
 
 import java.text.SimpleDateFormat;
 import java.util.Map;
@@ -35,8 +35,8 @@ public class ServerLookup {
     }
 
     private static int usage(FabricClientCommandSource source) {
-        source.sendFeedback(Text.literal("Usage: " + name + " <serverName>").styled(style -> style
-                .withColor(Formatting.RED)));
+        source.sendFeedback(Component.literal("Usage: " + name + " <serverName>").withStyle(style -> style
+                .withColor(ChatFormatting.RED)));
 
         return Command.SINGLE_SUCCESS;
     }
@@ -44,7 +44,7 @@ public class ServerLookup {
     //do in new thread because api req takes some time
     private static int lookup(String serverName) {
         new Thread(() -> {
-            ClientPlayerEntity player = MinecraftClient.getInstance().player;
+            LocalPlayer player = Minecraft.getInstance().player;
             if (player == null) {
                 Poinpow.log.error("Error while looking up server: {} - Player is null", serverName);
                 return;
@@ -53,8 +53,8 @@ public class ServerLookup {
             Commands.running = true;
 
             if (!understoodRisks) {
-                player.sendMessage(Text.literal("Using the Minehut API is at your own risk. Running this command again indicates that you accept full liability. (will reset next session)")
-                        .styled(style -> style.withColor(Formatting.DARK_RED).withBold(true)), false);
+                player.sendMessage(Component.literal("Using the Minehut API is at your own risk. Running this command again indicates that you accept full liability. (will reset next session)")
+                        .withStyle(style -> style.withColor(ChatFormatting.DARK_RED).withBold(true)), false);
 
                 understoodRisks = true;
                 return;
@@ -65,14 +65,14 @@ public class ServerLookup {
 
             if (response == null) return;
 
-            String status = Formatting.RED + "Offline";
+            String status = ChatFormatting.RED + "Offline";
             if (response.get("online").getAsBoolean()) {
-                status = Formatting.GREEN + "Online";
+                status = ChatFormatting.GREEN + "Online";
             }
 
-            player.sendMessage(Text.literal(""), false);
-            player.sendMessage(Text.literal(serverName + " is ").styled(style -> style
-                            .withColor(Formatting.GOLD))
+            player.sendMessage(Component.literal(""), false);
+            player.sendMessage(Component.literal(serverName + " is ").withStyle(style -> style
+                            .withColor(ChatFormatting.GOLD))
                             .append(status), false);
 
             // print out each entry in the response and its value
@@ -116,7 +116,7 @@ public class ServerLookup {
                 }
             }
 
-            player.sendMessage(Text.literal(""), false);
+            player.sendMessage(Component.literal(""), false);
 
             Commands.running = false;
         }).start();
@@ -124,11 +124,11 @@ public class ServerLookup {
         return Command.SINGLE_SUCCESS;
     }
 
-    private static MutableText generateStat(String display, Object value) {
-        return Text.literal(display + ": ").styled(style -> style
-                .withColor(Formatting.GRAY)
-        ).append(Text.literal(value.toString()).styled(style -> style
-                .withColor(Formatting.WHITE)
+    private static MutableComponent generateStat(String display, Object value) {
+        return Component.literal(display + ": ").withStyle(style -> style
+                .withColor(ChatFormatting.GRAY)
+        ).append(Component.literal(value.toString()).withStyle(style -> style
+                .withColor(ChatFormatting.WHITE)
         ));
     }
 }
