@@ -48,7 +48,7 @@ public class MuteLobbyChat {
     }
 
     public static boolean isAllowed(String chat) {
-        if (Minecraft.getInstance().player == null || Minecraft.getInstance().player.getName().getLiteralString() == null)
+        if (Minecraft.getInstance().player == null || Minecraft.getInstance().player.getName().tryCollapseToString() == null)
             return false;
 
         //it is a /msg from someone
@@ -58,7 +58,7 @@ public class MuteLobbyChat {
             if (!chat.contains(":")) { //misc message should be allowed
                 return true;
             } else {
-                return chat.toLowerCase().contains(Minecraft.getInstance().player.getName().getLiteralString().toLowerCase());
+                return chat.toLowerCase().contains(Minecraft.getInstance().player.getName().tryCollapseToString().toLowerCase());
             }
         }
     }
@@ -71,7 +71,7 @@ public class MuteLobbyChat {
 
         Boolean inLobby = Minehut.inLobby();
         if (inLobby != null && inLobby) {
-            Minecraft.getInstance().inGameHud.getChatHud().addMessage(Component.literal("Lobby is currently muted by you. (click)").withStyle(style -> style
+            Minecraft.getInstance().gui.hud.getChat().addClientSystemMessage(Component.literal("Lobby is currently muted by you. (click)").withStyle(style -> style
                     .withClickEvent(new ClickEvent.RunCommand("/" + MuteLobbyChat.name))
                     .withColor(ChatFormatting.DARK_GRAY)));
         }

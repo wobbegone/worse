@@ -30,7 +30,7 @@ public class AutoSkipBarrier {
 
                     Minecraft client = Minecraft.getInstance();
 
-                    if (client.player == null || client.interactionManager == null) {
+                    if (client.player == null || client.gameMode == null) {
                         Poinpow.log.info("AutoSkipBarrier: Player/client null");
                         return;
                     }
@@ -38,11 +38,11 @@ public class AutoSkipBarrier {
                     //loop through the hot bar to check for each item's name
                     ItemStack items;
                     for (int itemIterator = 0; itemIterator < 9; itemIterator++) {
-                        items = client.player.getInventory().getStack(itemIterator);
+                        items = client.player.getInventory().getItem(itemIterator);
 
-                        if (items.getName().getString().equals("Right click to continue")) {
+                        if (items.getHoverName().getString().equals("Right click to continue")) {
                             client.player.getInventory().setSelectedSlot(itemIterator);
-                            client.interactionManager.interactItem(client.player, client.player.getActiveHand());
+                            client.gameMode.useItem(client.player, client.player.getUsedItemHand());
 
                             Poinpow.log.info("AutoSkipBarrier: Found item! Attempting to skip...");
                         }

@@ -11,8 +11,7 @@
     "ChestMixin",
     "ClientChatMixin",
     "MapMixin",
-    "SoundMixin",
-    "WorldLoadedMixin"
+    "SoundMixin"
   ],
   "injectors": {
     "defaultRequire": 1

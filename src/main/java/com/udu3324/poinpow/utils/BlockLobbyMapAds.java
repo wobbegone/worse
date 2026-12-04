@@ -2,8 +2,8 @@ package com.udu3324.poinpow.utils;
 
 import com.udu3324.poinpow.Poinpow;
 import com.udu3324.poinpow.api.Minehut;
-import net.minecraft.client.render.entity.state.ItemFrameEntityRenderState;
-import net.minecraft.network.packet.s2c.play.PlaySoundS2CPacket;
+import net.minecraft.client.renderer.entity.state.ItemFrameRenderState;
+import net.minecraft.network.protocol.game.ClientboundSoundPacket;
 import net.minecraft.sounds.SoundSource;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
@@ -15,7 +15,7 @@ public class BlockLobbyMapAds {
 
     public static AtomicBoolean toggled = new AtomicBoolean(true);
 
-    public static void block(ItemFrameEntityRenderState ifr) {
+    public static void block(ItemFrameRenderState ifr) {
         // return if toggled off (no need for bool)
         if (!toggled.get()) return;
 
@@ -53,7 +53,7 @@ public class BlockLobbyMapAds {
         return text.contains("[Billboard]");
     }
 
-    public static boolean checkSound(PlaySoundS2CPacket packet) {
+    public static boolean checkSound(ClientboundSoundPacket packet) {
         // return false if toggled off
         if (!toggled.get()) return false;
 
@@ -61,10 +61,10 @@ public class BlockLobbyMapAds {
         if (!Poinpow.onMinehut) return false;
 
         // played as an ambient sound
-        if (packet.getCategory() != SoundSource.AMBIENT) return false;
+        if (packet.getSource() != SoundSource.AMBIENT) return false;
 
         // unregistered
-        if (!packet.getSound().getIdAsString().equals("[unregistered]")) return false;
+        if (!packet.getSound().getRegisteredName().equals("[unregistered]")) return false;
 
         Poinpow.log.info("Blocking sound from map ad");
         return true;

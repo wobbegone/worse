@@ -68,7 +68,7 @@ public class GitHubVersion {
 
         if (latest.compareTo(current) > 0 && canSend) {
             canSend = false;
-            Minecraft.getInstance().inGameHud.getChatHud().addMessage(Component.literal("Poinpow v" + latestVersion + " is now available. (click)").withStyle(style -> style
+            Minecraft.getInstance().gui.hud.getChat().addClientSystemMessage(Component.literal("Poinpow v" + latestVersion + " is now available. (click)").withStyle(style -> style
                     .withClickEvent(new ClickEvent.OpenUrl(URI.create("https://modrinth.com/mod/poinpow/versions")))
                     .withColor(ChatFormatting.DARK_GRAY)
                     .withUnderlined(true)));

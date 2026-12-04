@@ -53,8 +53,8 @@ public class ServerLookup {
             Commands.running = true;
 
             if (!understoodRisks) {
-                player.sendMessage(Component.literal("Using the Minehut API is at your own risk. Running this command again indicates that you accept full liability. (will reset next session)")
-                        .withStyle(style -> style.withColor(ChatFormatting.DARK_RED).withBold(true)), false);
+                player.sendSystemMessage(Component.literal("Using the Minehut API is at your own risk. Running this command again indicates that you accept full liability. (will reset next session)")
+                        .withStyle(style -> style.withColor(ChatFormatting.DARK_RED).withBold(true)));
 
                 understoodRisks = true;
                 return;
@@ -70,10 +70,10 @@ public class ServerLookup {
                 status = ChatFormatting.GREEN + "Online";
             }
 
-            player.sendMessage(Component.literal(""), false);
-            player.sendMessage(Component.literal(serverName + " is ").withStyle(style -> style
+            player.sendSystemMessage(Component.literal(""));
+            player.sendSystemMessage(Component.literal(serverName + " is ").withStyle(style -> style
                             .withColor(ChatFormatting.GOLD))
-                            .append(status), false);
+                            .append(status));
 
             // print out each entry in the response and its value
             Set<Map.Entry<String, JsonElement>> entries = response.entrySet();
@@ -92,31 +92,31 @@ public class ServerLookup {
                 JsonElement value = entry.getValue();
                 if (key.equals("creation") || key.equals("last_online")) { // format dates
                     SimpleDateFormat dateFormat = new SimpleDateFormat("MMMM d, yyyy 'at' h:mm a");
-                    player.sendMessage(generateStat(key, dateFormat.format(value.getAsLong())), false);
+                    player.sendSystemMessage(generateStat(key, dateFormat.format(value.getAsLong())));
                     continue;
                 } else if (key.equals("activeServerPlan")) { // format server plan
                     String rawPlan = response.get("rawPlan").getAsString();
                     if (!rawPlan.isEmpty()) {
-                        player.sendMessage(generateStat(key, value.getAsString() + " (" + rawPlan + ")"), false);
+                        player.sendSystemMessage(generateStat(key, value.getAsString() + " (" + rawPlan + ")"));
                         continue;
                     }
                 }
 
                 if (value.isJsonPrimitive()) {
-                    player.sendMessage(generateStat(key, value.getAsString()), false);
+                    player.sendSystemMessage(generateStat(key, value.getAsString()));
                 } else if (value.isJsonArray()) {
                     JsonArray array = value.getAsJsonArray();
                     if (array.isEmpty()) {
-                        player.sendMessage(generateStat(key, "None!"), false);
+                        player.sendSystemMessage(generateStat(key, "None!"));
                     } else {
                         AtomicReference<String> arrayString = new AtomicReference<>("");
                         array.forEach(element -> arrayString.set(arrayString + element.getAsString() + ", "));
-                        player.sendMessage(generateStat(key, arrayString.get()), false);
+                        player.sendSystemMessage(generateStat(key, arrayString.get()));
                     }
                 }
             }
 
-            player.sendMessage(Component.literal(""), false);
+            player.sendSystemMessage(Component.literal(""));
 
             Commands.running = false;
         }).start();

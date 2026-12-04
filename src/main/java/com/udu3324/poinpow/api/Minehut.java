@@ -48,17 +48,15 @@ public class Minehut {
             connection.setRequestMethod("GET");
 
             if (connection.getResponseCode() == 500) {
-                player.sendMessage(
+                player.sendSystemMessage(
                         Component.literal("Server not found! (" + connection.getResponseCode() + ")")
-                                .withStyle(style -> style.withColor(ChatFormatting.RED)),
-                        false
+                                .withStyle(style -> style.withColor(ChatFormatting.RED))
                 );
                 return null;
             } else if (connection.getResponseCode() != HttpURLConnection.HTTP_OK) {
-                player.sendMessage(
+                player.sendSystemMessage(
                         Component.literal("Server not found! API may be down. (" + connection.getResponseCode() + ")")
-                                .withStyle(style -> style.withColor(ChatFormatting.RED)),
-                        false
+                                .withStyle(style -> style.withColor(ChatFormatting.RED))
                 );
                 return null;
             }
@@ -80,11 +78,10 @@ public class Minehut {
                     e
             );
 
-            player.sendMessage(
+            player.sendSystemMessage(
                     Component.literal(
                             "Response to minehut api was unsuccessful. Server name: " + serverName
-                    ),
-                    false
+                    )
             );
 
             return null;

@@ -28,10 +28,10 @@ public class HubCommandBack {
         if (!msg.contains("/hub")) return;
 
         // return if the sub-server already has /hub registered as a command
-        ClientPacketListener clientPlayNetworkHandler = Minecraft.getInstance().getNetworkHandler();
+        ClientPacketListener clientPlayNetworkHandler = Minecraft.getInstance().getConnection();
         if (clientPlayNetworkHandler == null) return;
 
-        CommandDispatcher<ClientSuggestionProvider> dispatcher = clientPlayNetworkHandler.getCommandDispatcher();
+        CommandDispatcher<ClientSuggestionProvider> dispatcher = clientPlayNetworkHandler.getCommands();
         if (isCommandRegistered(dispatcher, "hub")) return;
 
         // Prevent original message from sending
@@ -40,7 +40,7 @@ public class HubCommandBack {
         LocalPlayer player = Minecraft.getInstance().player;
         if (player == null) return;
 
-        player.networkHandler.sendChatCommand("mh");
+        player.connection.sendCommand("mh");
     }
 
     public static boolean isCommandRegistered(CommandDispatcher<ClientSuggestionProvider> dispatcher, String commandName) {

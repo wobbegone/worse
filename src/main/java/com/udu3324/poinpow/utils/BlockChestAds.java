@@ -24,11 +24,11 @@ public class BlockChestAds {
         // return if not on minehut
         if (!Poinpow.onMinehut) return;
 
-        if (slot.getStack().getName().toString().contains("ᴀᴅ")) {
-            ItemStack item = Items.BLACK_STAINED_GLASS_PANE.getDefaultStack();
-            item.set(DataComponents.CUSTOM_NAME, Component.literal("Server Advertisement").getWithStyle(Style.EMPTY.withColor(ChatFormatting.DARK_GRAY).withBold(true).withItalic(false)).getFirst());
-            item.set(DataComponents.LORE, new ItemLore(Component.literal("Blocked by Poinpow").getWithStyle(Style.EMPTY.withColor(ChatFormatting.DARK_GRAY).withItalic(false))));
-            slot.setStack(item);
+        if (slot.getItem().getHoverName().toString().contains("ᴀᴅ")) {
+            ItemStack item = Items.BLACK_STAINED_GLASS_PANE.getDefaultInstance();
+            item.set(DataComponents.CUSTOM_NAME, Component.literal("Server Advertisement").toFlatList(Style.EMPTY.withColor(ChatFormatting.DARK_GRAY).withBold(true).withItalic(false)).getFirst());
+            item.set(DataComponents.LORE, new ItemLore(Component.literal("Blocked by Poinpow").toFlatList(Style.EMPTY.withColor(ChatFormatting.DARK_GRAY).withItalic(false))));
+            slot.set(item);
         }
     }
 
